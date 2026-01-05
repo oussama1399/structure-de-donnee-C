@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notions de C pour le TP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Syntaxe et Notions de C pour le TP Gestionnaire d\'Étudiants</h1>
+    </header>
+    <main>
+        <section id="includes">
+            <h2>Inclusions de Fichiers d\'En-tête</h2>
+            <p>En C, on utilise <code>#include</code> pour inclure des bibliothèques ou des fichiers d\'en-tête. Cela permet d\'utiliser des fonctions prédéfinies ou des définitions partagées.</p>
+            <pre><code>// Pour les entrées/sorties standard (printf, scanf)
+#include &lt;stdio.h&gt;
+
+// Pour la manipulation des chaînes de caractères (strcmp, strcpy)
+#include &lt;string.h&gt;
+
+// Pour inclure nos propres définitions (structures, prototypes)
+#include "gestionnaire.h"</code></pre>
+        </section>
+
+        <section id="structures">
+            <h2>Structures de Données (<code>struct</code>)</h2>
+            <p>Les structures permettent de regrouper plusieurs variables de types différents sous un seul nom. C\'est idéal pour représenter des objets comme un "Étudiant". On utilise <code>typedef</code> pour créer un alias plus simple pour le type de la structure.</p>
+            <pre><code>#define CAPACITE 100 // Constante pour la taille maximale
+
+// Définition de la structure pour un étudiant
+typedef struct {
+    char nom[50];
+    char prenom[50];
+    char filiere[50];
+    int age;
+} Etudiant;
+
+// Définition de la structure pour le gestionnaire
+typedef struct {
+    Etudiant etudiants[CAPACITE]; // Un tableau d\'étudiants
+    int taille; // Le nombre actuel d\'étudiants
+} GestionnaireEtudiants;</code></pre>
+        </section>
+
+        <section id="fonctions">
+            <h2>Fonctions : Déclaration et Définition</h2>
+            <p>Les fonctions sont des blocs de code qui effectuent une tâche. Il faut les déclarer (prototype) avant de les utiliser, et les définir (implémentation) pour qu\'elles fassent quelque chose.</p>
+            <p>La <strong>déclaration</strong> (généralement dans le fichier <code>.h</code>) informe le compilateur de l\'existence de la fonction.</p>
+            <pre><code>// Prototype d\'une fonction qui crée un gestionnaire
+GestionnaireEtudiants creer_gestionnaire();</code></pre>
+            <p>La <strong>définition</strong> (généralement dans le fichier <code>.c</code>) est le code de la fonction elle-même.</p>
+            <pre><code>// Implémentation de la fonction
+GestionnaireEtudiants creer_gestionnaire() {
+    GestionnaireEtudiants gestionnaire;
+    gestionnaire.taille = 0;
+    return gestionnaire;
+}</code></pre>
+            <p><strong>Note importante :</strong> Dans ce TP, les structures sont passées et retournées par valeur. Cela signifie qu\'une copie entière de la structure est faite à chaque appel de fonction. Pour de grosses structures, il serait plus efficace d\'utiliser des pointeurs.</p>
+        </section>
+
+        <section id="main">
+            <h2>La Fonction <code>main</code></h2>
+            <p>C\'est le point d\'entrée de tout programme C. Pour ce TP, elle contient une boucle <code>do-while</code> pour afficher un menu et interagir avec l\'utilisateur.</p>
+            <pre><code>int main() {
+    GestionnaireEtudiants gestionnaire = creer_gestionnaire();
+    int choix;
+
+    do {
+        // Afficher le menu...
+        // Demander le choix à l\'utilisateur avec scanf...
+        
+        if (choix == 1) {
+            // Logique pour ajouter un étudiant
+        } else if (choix == 2) {
+            // Logique pour supprimer...
+        }
+        // etc.
+
+    } while (choix != 5); // La boucle continue tant que l\'utilisateur ne choisit pas de quitter
+
+    return 0; // Indique que le programme s\'est terminé sans erreur
+}</code></pre>
+        </section>
+
+        <section id="io">
+            <h2>Entrées/Sorties (<code>printf</code> et <code>scanf</code>)</h2>
+            <p><code>printf</code> est utilisée pour afficher du texte et des variables dans la console.</p>
+            <p><code>scanf</code> est utilisée pour lire une entrée depuis le clavier de l\'utilisateur. <strong>Attention :</strong> <code>scanf</code> peut être délicat à utiliser, notamment avec les chaînes de caractères qui contiennent des espaces.</p>
+            <pre><code>// Afficher une information
+printf("Nombre total d\'étudiants : %d\n", nombre);
+
+// Lire un entier
+int choix;
+printf("Votre choix : ");
+scanf("%d", &choix);
+
+// Lire une chaîne de caractères (sans espaces)
+char nom[50];
+printf("Nom : ");
+scanf("%s", nom); // Pas de '&' pour les tableaux de caractères</code></pre>
+        </section>
+
+        <section id="strings">
+            <h2>Manipulation des Chaînes de Caractères</h2>
+            <p>En C, une chaîne est un tableau de caractères terminé par un caractère nul <code>\0</code>. La bibliothèque <code>&lt;string.h&gt;</code> est essentielle.</p>
+            <pre><code>// Comparer deux chaînes (renvoie 0 si elles sont identiques)
+if (strcmp(nom1, nom2) == 0) {
+    printf("Les noms sont identiques.");
+}
+
+// Copier une chaîne dans une autre
+strcpy(destination, source);</code></pre>
+        </section>
+    </main>
+    <footer>
+        <p>Pour le TP de Structure de Données en C. Made by Kaddouri Oussama.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
